@@ -1065,6 +1065,7 @@ body, button, input, optgroup, select, textarea {
 .system-role    { background: #e8eaf6; color: #3949ab; }
 .user-role      { background: #e8f5e9; color: #2e7d32; }
 .assistant-role { background: #fff3e0; color: #e65100; }
+.rule-role      { background: #f3e5f5; color: #7b1fa2; }
 .prompt-pre {
   margin: 0 !important;
   padding: 0.9rem 1rem !important;

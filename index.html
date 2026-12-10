@@ -6,7 +6,7 @@
   
   <!-- Primary Meta Tags -->
   <meta name="title" content="LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation">
-  <meta name="description" content="LLM-guided, tool-aware task and motion planning for chemistry lab automation, validated in Isaac Sim and on a physical FR5 robot with adaptive pouring.">
+  <meta name="description" content="LLM-guided, tool-aware task and motion planning for chemistry lab automation, validated in Isaac Sim and on a physical FR5 robot with adaptive pouring and a workflow that chains rearrangement, pouring, tool changing, and stirring.">
   <meta name="keywords" content="autonomous chemistry laboratory, intelligent planning, large language models, task and motion planning, robotics, laboratory automation">
   <meta name="author" content="Bohyeong Pak, Hyunho Cho, Sanghyun Kim">
   <meta name="robots" content="index, follow">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="RCI Lab, Kyung Hee University">
   <meta property="og:title" content="LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation">
-  <meta property="og:description" content="LLM-guided, tool-aware task and motion planning for chemistry lab automation, validated in Isaac Sim and on a physical FR5 robot with adaptive pouring.">
+  <meta property="og:description" content="LLM-guided, tool-aware task and motion planning for chemistry lab automation, validated in Isaac Sim and on a physical FR5 robot with adaptive pouring and a workflow that chains rearrangement, pouring, tool changing, and stirring.">
   <meta property="og:url" content="https://rcilab.khu.ac.kr/auto_chem/">
   <meta property="og:image" content="https://rcilab.khu.ac.kr/auto_chem/static/images/social_preview.png">
   <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation">
-  <meta name="twitter:description" content="LLM-guided, tool-aware task and motion planning for chemistry lab automation, validated in Isaac Sim and on a physical FR5 robot with adaptive pouring.">
+  <meta name="twitter:description" content="LLM-guided, tool-aware task and motion planning for chemistry lab automation, validated in Isaac Sim and on a physical FR5 robot with adaptive pouring and a workflow that chains rearrangement, pouring, tool changing, and stirring.">
   <meta name="twitter:image" content="https://rcilab.khu.ac.kr/auto_chem/static/images/social_preview.png">
   <meta name="twitter:image:alt" content="Architectural overview of the LLM-Guided Tool-Aware TAMP framework">
 
@@ -99,7 +99,7 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation",
-    "description": "LLM-guided, tool-aware task and motion planning for chemistry lab automation, validated in Isaac Sim and on a physical FR5 robot with adaptive pouring.",
+    "description": "LLM-guided, tool-aware task and motion planning for chemistry lab automation, validated in Isaac Sim and on a physical FR5 robot with adaptive pouring and a workflow that chains rearrangement, pouring, tool changing, and stirring.",
     "author": [
       {
         "@type": "Person",
@@ -134,7 +134,7 @@
       "large language models",
       "task and motion planning"
     ],
-    "abstract": "Autonomous chemistry laboratories can accelerate material discovery and improve experimental reproducibility. However, current systems are limited by rigid tool configurations and unreliable motion planning under orientation and collision constraints, and language-model-based planners stop at protocol generation without reasoning about execution context. This paper proposes a hierarchical, tool-aware task and motion planning framework for chemistry automation that couples large-language-model reasoning with batched differentiable optimization. The system converts natural-language instructions into validated chemical description language protocols, infers end-effectors and obstacle rearrangement strategies from procedural context, estimates the scene state through multi-view fiducial markers, and optimizes collision-free, constraint-satisfying trajectories in parallel, while a sensor-driven skill library handles tool changing and adaptive pouring. On a six-degree-of-freedom manipulator, the planner solves every configuration of three constrained tasks within the time budget, with each optimization round taking a narrowly bounded time per task, and on the task whose orientation constraint is most restrictive it reaches a 100.0% planning success rate against 73.3% for a sequential parameter-binding baseline. In randomized trials and ablation studies in an NVIDIA Isaac Sim testbed, the full framework executes complete chemical sequences involving tool switching, obstacle rearrangement, and multi-step reagent manipulation. On the physical robot, adaptive pouring reached a mean absolute error of 0.19–0.34 g for water and a syrup of about 3,000 cP and 0.36–0.73 g for powdered sugar over target masses of 10–50 g, and the Transfer procedure planned from the perceived positions was completed in all nine runs.",
+    "abstract": "Autonomous chemistry laboratories can accelerate material discovery and improve experimental reproducibility. However, current systems are limited by rigid tool configurations and unreliable motion planning under orientation and collision constraints, and language-model-based planners assume that the execution context of each procedure is fixed in advance. This paper proposes a hierarchical, tool-aware task and motion planning framework for chemistry automation that couples large-language-model reasoning with batched differentiable optimization. The system converts natural-language instructions into validated chemical description language protocols, infers end-effectors from object geometry and task requirements, determines obstacle rearrangement strategies from procedural context, estimates the scene state through multi-view fiducial markers, and optimizes collision-free, constraint-satisfying trajectories in parallel, while a sensor-driven skill library handles tool changing and adaptive pouring. On a six-degree-of-freedom manipulator, the planner solves every configuration of three constrained tasks within the time budget, with the time per optimization round kept within a consistent range for each task, and on the task whose orientation constraint is most restrictive it reaches a 100.0% planning success rate against 60.0% for a sequential parameter-binding baseline. In randomized trials and ablation studies in an NVIDIA Isaac Sim testbed, the full framework completes the robot manipulation procedures corresponding to complete chemical workflows involving tool switching, obstacle rearrangement, and multi-step reagent manipulation. On the physical robot, adaptive pouring from a fixed start pose reached a mean absolute error of 0.19–0.34 g for water and a syrup of about 3,000 cP and 0.36–0.73 g for powdered sugar over target masses of 10–50 g, and the workflow that chains obstacle rearrangement, pouring, tool changing, and stirring was carried out in full without physical human intervention in all 15 runs.",
     "isAccessibleForFree": true,
     "mainEntity": {
       "@type": "WebPage",
@@ -232,13 +232,12 @@
                 <span class="author-block">
                   <a href="mailto:chohh7391@khu.ac.kr">Hyunho Cho<small><sup>*</sup></small></a><sup>1</sup>,</span>
                   <span class="author-block">
-                    <a href="https://www.rcilab.khu.ac.kr" target="_blank">Sanghyun Kim<small><sup>†</sup></small></a><sup>1,2</sup></span>
+                    <a href="https://www.rcilab.khu.ac.kr" target="_blank">Sanghyun Kim<small><sup>†</sup></small></a><sup>1</sup></span>
                     </div>
 
                   <div class="is-size-5 publication-authors">
                     <span class="author-block">
                       <sup>1</sup>Kyung Hee University,
-                      <br><sup>2</sup>Advanced Institute of Convergence Technology,
                       <br>Submitted to IEEE Access, 2026
                     </span>
                     <!-- TODO: Remove this line if no equal contribution -->
@@ -337,7 +336,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Autonomous chemistry laboratories can accelerate material discovery and improve experimental reproducibility. However, current systems are limited by rigid tool configurations and unreliable motion planning under orientation and collision constraints, and language-model-based planners stop at protocol generation without reasoning about execution context. This paper proposes a hierarchical, tool-aware task and motion planning framework for chemistry automation that couples large-language-model reasoning with batched differentiable optimization. The system converts natural-language instructions into validated chemical description language protocols, infers end-effectors and obstacle rearrangement strategies from procedural context, estimates the scene state through multi-view fiducial markers, and optimizes collision-free, constraint-satisfying trajectories in parallel, while a sensor-driven skill library handles tool changing and adaptive pouring. On a six-degree-of-freedom manipulator, the planner solves every configuration of three constrained tasks within the time budget, with each optimization round taking a narrowly bounded time per task, and on the task whose orientation constraint is most restrictive it reaches a 100.0% planning success rate against 73.3% for a sequential parameter-binding baseline. In randomized trials and ablation studies in an NVIDIA Isaac Sim testbed, the full framework executes complete chemical sequences involving tool switching, obstacle rearrangement, and multi-step reagent manipulation. On the physical robot, adaptive pouring reached a mean absolute error of 0.19–0.34 g for water and a syrup of about 3,000 cP and 0.36–0.73 g for powdered sugar over target masses of 10–50 g, and the Transfer procedure planned from the perceived positions was completed in all nine runs.
+            Autonomous chemistry laboratories can accelerate material discovery and improve experimental reproducibility. However, current systems are limited by rigid tool configurations and unreliable motion planning under orientation and collision constraints, and language-model-based planners assume that the execution context of each procedure is fixed in advance. This paper proposes a hierarchical, tool-aware task and motion planning framework for chemistry automation that couples large-language-model reasoning with batched differentiable optimization. The system converts natural-language instructions into validated chemical description language protocols, infers end-effectors from object geometry and task requirements, determines obstacle rearrangement strategies from procedural context, estimates the scene state through multi-view fiducial markers, and optimizes collision-free, constraint-satisfying trajectories in parallel, while a sensor-driven skill library handles tool changing and adaptive pouring. On a six-degree-of-freedom manipulator, the planner solves every configuration of three constrained tasks within the time budget, with the time per optimization round kept within a consistent range for each task, and on the task whose orientation constraint is most restrictive it reaches a 100.0% planning success rate against 60.0% for a sequential parameter-binding baseline. In randomized trials and ablation studies in an NVIDIA Isaac Sim testbed, the full framework completes the robot manipulation procedures corresponding to complete chemical workflows involving tool switching, obstacle rearrangement, and multi-step reagent manipulation. On the physical robot, adaptive pouring from a fixed start pose reached a mean absolute error of 0.19–0.34 g for water and a syrup of about 3,000 cP and 0.36–0.73 g for powdered sugar over target masses of 10–50 g, and the workflow that chains obstacle rearrangement, pouring, tool changing, and stirring was carried out in full without physical human intervention in all 15 runs.
           </p>
         </div>
       </div>
@@ -355,7 +354,7 @@
     <div style="text-align: center; margin-bottom: 1rem;">
       <p class="fig-caption" style="font-size: 1rem; line-height: 1.6;">
         The framework addresses three limitations of chemistry laboratory automation with four modules.
-        The <strong>LLM Module</strong> converts natural-language instructions into validated XDL protocols and determines the execution context of each procedure, namely end-effector selection and obstacle rearrangement.
+        The <strong>LLM Module</strong> converts natural-language instructions into validated XDL protocols and resolves the execution context of each procedure: the Action Reasoner selects the end-effectors and the rearrangement rule decides obstacle rearrangement.
         The <strong>TAMP Module</strong> adopts cuTAMP as its planning backbone for constrained motion planning with bounded latency.
         The <strong>Skill Library Module</strong> handles through sensor feedback the execution-level actions that geometric planning alone cannot, such as adaptive pouring and temperature regulation.
         The <strong>Perception Module</strong> underpins all three by constructing the World State.
@@ -368,7 +367,7 @@
         <div class="method-card is-horizontal">
           <div class="card-content">
             <div class="card-tag">LLM Module</div>
-            <h4>Protocol Generation, Validation & Context-Aware Action Reasoning</h4>
+            <h4>Protocol Generation, Validation, Tool Selection & Context-Aware Rearrangement</h4>
           </div>
           <div class="card-image">
             <img src="static/images/paper/figure2.png" alt="XDL Generator and Validator pipeline">
@@ -376,16 +375,19 @@
           </div>
           <div>
             <p>
-              The LLM Module proceeds through three stages. The XDL Generator, a fine-tuned Llama 3.2 1B model,
-              converts a natural-language command into a complete XDL protocol in a single pass. The XDL Validator
-              then applies three progressively stricter checks, namely syntactic, object-existence, and
-              physical-feasibility validation, which together verify 25 enumerated conditions before any robot motion is
-              executed. Before each procedure, the Action Reasoner, a second fine-tuned Llama 3.2 1B model, reads the
-              current and next procedures and the World State and infers four discrete outputs: the main end-effector,
-              whether obstacle rearrangement is necessary, the auxiliary tool for rearrangement, and the target grid
-              among 12 workspace grids. The LLM is confined to these discrete symbolic outputs, and the TAMP Module
-              resolves the exact placement in continuous space, which keeps hallucinated spatial quantities out of the
-              planning pipeline.
+              The XDL Generator, a fine-tuned Llama 3.2 1B model, converts a natural-language command into a complete
+              XDL protocol in a single pass. The XDL Validator then applies three progressively stricter checks, namely
+              syntactic, object-existence, and physical-feasibility validation, which together verify 25 enumerated
+              conditions before any robot motion is executed. Even when a protocol satisfies all 25 conditions, the
+              Validator returns it to the user for confirmation if the confidence with which the generator produced it,
+              the lowest probability among the generated tokens, is at or below a threshold. Before each procedure, the
+              Action Reasoner, a second fine-tuned Llama 3.2 1B model, reads the current procedure and the obstacle
+              layout and infers the main end-effector and the auxiliary end-effector for rearrangement, outputting None
+              as the auxiliary end-effector when no obstacle blocks the task. The rearrangement rule then decides whether
+              to rearrange and to which of 12 workspace grids. When the obstacle is used by a subsequent procedure, it is
+              moved to the zone that procedure requires, such as the stirrer zone for Stir, and to the workspace edge
+              otherwise. Every output stays at the discrete symbolic level, and the TAMP Module resolves the exact
+              placement in continuous space, which keeps hallucinated spatial quantities out of the planning pipeline.
             </p>
           </div>
         </div>
@@ -431,20 +433,24 @@
               batch of candidate particles by gradient-based updates. Because a fixed number of optimization steps runs
               over a fixed particle budget, one optimization round takes a narrowly bounded time, and a round that finds
               no solution is restarted with fresh particles, so planning latency can be estimated in units of rounds.
-              Four chemistry-specific operators are introduced: SidePick for full-circumference grasping of cylindrical
-              vessels, MoveHolding for upright-constrained transport within a tilt bound of 5°, Pour for the geometric
-              tilting trajectory that hands over to the pouring skill, and Stir for device-level stirrer control
-              delegated to the execution layer.
+              Chemistry manipulation adds three requirements: cylindrical vessels must be grasped stably, liquids must
+              be carried without spillage, and reagents must be transferred in precise quantities. The first two are
+              built into the optimization. SidePick samples lateral grasps of cylindrical vessels from any approach
+              direction, and an upright cost added to MoveHolding and Place keeps the vessel upright along the whole
+              trajectory. The third depends on liquid flow, which geometric planning cannot model, so it is divided
+              between planning and execution: Pour plans the tilting motion to a valid pouring pose, and from there the
+              Adaptive Pouring skill controls the transferred amount from scale feedback. Stir is a device-level operator
+              that passes the command to the Skill Library Module without motion planning.
             </p>
             <div class="card-image" style="margin-top: 1rem; max-width: 640px; margin-left: auto; margin-right: auto;">
           <div class="paper-figure-row">
-            <img src="static/images/paper/figure12a.jpg" alt="SidePick yaw -pi/2.5">
-            <img src="static/images/paper/figure12b.jpg" alt="SidePick yaw pi/2">
-            <img src="static/images/paper/figure12c.jpg" alt="SidePick yaw pi/2.5">
+            <img src="static/images/paper/figure12a.jpg" alt="SidePick inclination pi/10">
+            <img src="static/images/paper/figure12b.jpg" alt="SidePick inclination 0">
+            <img src="static/images/paper/figure12c.jpg" alt="SidePick inclination -pi/10">
           </div>
           <p class="fig-caption" style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #4a4a4a;">
-            Discrete yaw candidates for the SidePick operator, illustrating how gripper tilt varies across the sampled
-            configurations. Left: <em>y</em> = −π/2.5. Middle: <em>y</em> = π/2 (or −π/2). Right: <em>y</em> = π/2.5.
+            Discrete inclinations of the SidePick operator. Left: <em>β</em> = π/10, approach from above. Middle:
+            <em>β</em> = 0, level approach. Right: <em>β</em> = −π/10, approach from below.
           </p>
         </div>
           </div>
@@ -463,7 +469,9 @@
               primitives. Adaptive Pouring estimates the flow rate as the slope of a line fitted to the recent scale
               readings. It detects the angle at which the reagent starts to flow on every pour, adjusts the tilt to
               follow a target flow rate proportional to the amount remaining, and returns the vessel below that angle
-              once the measured weight plus the predicted amount still in flight reaches the target.
+              once the measured weight plus the predicted amount still in flight reaches the target. If the weight is
+              still short after it settles, a correction pulse is repeated, and powdered reagents add a small periodic
+              oscillation to the tilt to induce flow.
               Automatic Tool Changing executes electromagnet control and mechanical latching at the tool rack.
               Feedback-Based Device Control monitors temperature and RPM streams and suspends execution until the target
               physical conditions are met.
@@ -500,31 +508,28 @@
           <!-- Action Reasoner Tab -->
           <div id="tab-action" class="llm-tab-content" style="display: block; margin-top: 1.5rem;">
             <p style="margin-bottom: 1rem; font-size: 0.92rem; color: #4a4a4a;">
-              Receives the current/next XDL step, obstacle status, and candidate grids,
-              then outputs four tokens: <code>main_tool</code>, <code>need_rearrange</code>,
-              <code>aux_tool</code>, and <code>target_grid</code>.
+              Receives the current XDL step and the obstacle layout, then outputs two tokens: <code>main_tool</code>
+              and <code>aux_tool</code>. The rearrangement rule then reads the next steps and picks the target grid.
               Fine-tuned from Llama 3.2 1B with three in-context example types.
             </p>
 
             <!-- System Prompt -->
             <div class="prompt-block" style="margin-bottom: 1.2rem;">
               <div class="prompt-role system-role">SYSTEM</div>
-              <pre class="prompt-pre"><code>You are a tool and rearrangement planner for laboratory automation.
+              <pre class="prompt-pre"><code>You are a tool planner for laboratory automation.
 Tool Rules:
   • dh3  (3-finger)  : Move, Stir for cylindrical vessels
   • ag95 (2-finger)  : All Transfer operations
   • vgc10 (suction)  : Objects exceeding gripper span
 
-Given the current and next XDL steps, the obstacle status, and candidate
-grids, output exactly four tokens separated by commas:
+Given the current XDL step and the obstacle layout, output exactly two
+tokens separated by a comma:
 
-  main_tool, need_rearrange, aux_tool, target_grid
+  main_tool, aux_tool
 
 Allowed values:
-  • main_tool      : dh3 | ag95 | vgc10
-  • aux_tool       : dh3 | ag95 | vgc10 | None
-  • need_rearrange : True | False
-  • target_grid    : grid ID (e.g., G5) | None</code></pre>
+  • main_tool : dh3 | ag95 | vgc10
+  • aux_tool  : dh3 | ag95 | vgc10 | None (no obstacle blocks the task)</code></pre>
             </div>
 
             <!-- Example 1 -->
@@ -534,55 +539,53 @@ Allowed values:
             <div class="prompt-block" style="margin-bottom: 0.5rem;">
               <div class="prompt-role user-role">USER</div>
               <pre class="prompt-pre"><code>Current XDL : &lt;Add vessel="beaker_C" reagent="water" volume="11 mL" /&gt;
-Next XDL    : &lt;Transfer from_vessel="beaker_A" to_vessel="beaker_B" volume="11 mL" /&gt;
-Obstacle    : beaker at G5
-Candidate Grids:
-  • plate zone     : [G1]
-  • workspace edge : [G7, G8, G12]
-  • open area      : [G2, G4, G6, G10]</code></pre>
+Obstacle    : beaker at G5 (not blocking)</code></pre>
             </div>
             <div class="prompt-block" style="margin-bottom: 1.2rem;">
               <div class="prompt-role assistant-role">ASSISTANT</div>
-              <pre class="prompt-pre"><code>dh3, False, None, None</code></pre>
+              <pre class="prompt-pre"><code>dh3, None</code></pre>
+            </div>
+            <div class="prompt-block rule-block" style="margin-bottom: 1.2rem;">
+              <div class="prompt-role rule-role">RULE</div>
+              <pre class="prompt-pre"><code>No obstacle blocks beaker_C → no rearrangement</code></pre>
             </div>
 
             <!-- Example 2 -->
             <p style="font-weight: 600; font-size: 0.85rem; color: #555; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">
-              Example 2 — Rearrangement (Context-Aware): obstacle is the target of the next step → moved to task-relevant zone
+              Example 2 — Rearrangement (Context-Aware): obstacle is the target of the next step → moved to the zone it requires
             </p>
             <div class="prompt-block" style="margin-bottom: 0.5rem;">
               <div class="prompt-role user-role">USER</div>
               <pre class="prompt-pre"><code>Current XDL : &lt;CleanVessel vessel="flask_B" /&gt;
-Next XDL    : &lt;Stir vessel="flask_A" time="16 s" /&gt;
-Obstacle    : flask_A at G4 (blocking)
-Candidate Grids:
-  • stirrer zone   : [G2]
-  • plate zone     : [G1]
-  • workspace edge : [G7, G8, G12]
-  • open area      : [G3, G4, G5, G6, G10, G11]</code></pre>
+Obstacle    : flask_A at G4 (blocking)</code></pre>
             </div>
             <div class="prompt-block" style="margin-bottom: 1.2rem;">
               <div class="prompt-role assistant-role">ASSISTANT</div>
-              <pre class="prompt-pre"><code>dh3, True, dh3, G2</code></pre>
+              <pre class="prompt-pre"><code>dh3, dh3</code></pre>
+            </div>
+            <div class="prompt-block rule-block" style="margin-bottom: 1.2rem;">
+              <div class="prompt-role rule-role">RULE</div>
+              <pre class="prompt-pre"><code>Next XDL : &lt;Stir vessel="flask_A" time="16 s" /&gt;
+flask_A is the target of the next Stir → stirrer zone → G2</code></pre>
             </div>
 
             <!-- Example 3 -->
             <p style="font-weight: 600; font-size: 0.85rem; color: #555; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">
-              Example 3 — Rearrangement (Irrelevant): obstacle is unrelated to the next step → moved to workspace edge
+              Example 3 — Rearrangement (Irrelevant): obstacle is not used by the next steps → moved to the workspace edge
             </p>
             <div class="prompt-block" style="margin-bottom: 0.5rem;">
               <div class="prompt-role user-role">USER</div>
               <pre class="prompt-pre"><code>Current XDL : &lt;CleanVessel vessel="beaker_A" /&gt;
-Next XDL    : &lt;Move object="box_A" place="plate_A" /&gt;
-Obstacle    : bottle_A at G11 (blocking)
-Candidate Grids:
-  • plate zone     : [G1]
-  • workspace edge : [G12]
-  • open area      : [G2, G3, G4, G5, G6, G9, G10, G11]</code></pre>
+Obstacle    : bottle_A at G11 (blocking)</code></pre>
             </div>
             <div class="prompt-block">
               <div class="prompt-role assistant-role">ASSISTANT</div>
-              <pre class="prompt-pre"><code>dh3, True, vgc10, G12</code></pre>
+              <pre class="prompt-pre"><code>dh3, vgc10</code></pre>
+            </div>
+            <div class="prompt-block rule-block">
+              <div class="prompt-role rule-role">RULE</div>
+              <pre class="prompt-pre"><code>Next XDL : &lt;Move object="box_A" place="plate_A" /&gt;
+bottle_A is not used by the next steps → workspace edge → G12</code></pre>
             </div>
           </div>
 
@@ -652,7 +655,8 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
         2-finger, 3-finger, and suction grippers. Right: the simulation testbed built in NVIDIA Isaac Sim.
         Each task is evaluated from 30 randomized initial configurations, in the ground-truth state with the poses of
         the simulator and in the perception state with the poses that the Perception Module estimates from rendered
-        camera images. Pouring and the Transfer procedure are further validated on the physical FR5.
+        camera images. Pouring and a workflow that chains rearrangement, pouring, tool changing, and stirring are
+        further validated on the physical FR5.
       </p>
     </div>
 
@@ -682,6 +686,9 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
               <tr><td>Object yaw</td><td>Drawn uniformly within ±180°</td></tr>
               <tr><td>Six arm joints</td><td>Drawn uniformly within ±10° of the home configuration</td></tr>
               <tr><td>Configuration seeds</td><td>0–29 per task. Every planner receives the same configurations. The random seed of each planner is fixed per initial configuration and changed at each restart</td></tr>
+              <tr><td>Planning time budget</td><td>60 s for each call of the planner, in both the planner comparison and the end-to-end evaluation. An attempt that ends without a plan is restarted while budget remains</td></tr>
+              <tr><td>Measurement quality criterion</td><td>A marker detection decoded without bit errors and no older than 0.5 s relative to the latest image of its camera</td></tr>
+              <tr><td>Wrist-camera search viewpoints</td><td>Predefined viewpoints above the workspace, 11 in simulation and 36 on the physical robot</td></tr>
             </tbody>
           </table>
           <p class="fig-caption table-caption">Simulation environment and generation of the initial configurations.</p>
@@ -741,14 +748,16 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
           Stir → Move) are withheld from training. No command occurs in both the training and the evaluation data.
         </p>
         <p style="margin-top: 1rem;">
-          <strong>Action Reasoner.</strong> The 3,000 training samples place up to four objects on 12 workspace grids and
-          are balanced across rearrangement-required and rearrangement-unnecessary cases, and across context-aware and
-          irrelevant obstacles. Training and evaluation scenarios are separated along three axes. For objects, the fourth
-          instance name of each type (for example, beaker_C) is reserved for evaluation, and the test tube and tray types
-          are not used in training. For spatial relations, 8 ordered grid pairs of target and obstacle (G3–G8, G4–G9,
-          G5–G10, G6–G11, and their reverses) are withheld. For task combinations, 6 pairs of current and next operators
-          (Add → Stir, Stir → Transfer, HeatChill → Move, Transfer → HeatChill, CleanVessel → Add, Move → CleanVessel)
-          are withheld, while every operator still appears in training in both positions.
+          <strong>Action Reasoner.</strong> The 3,000 training samples place up to four objects on 12 workspace grids.
+          Each sample pairs an operator of the six-operator XDL schema with an object layout, and the model outputs the
+          main end-effector and the auxiliary end-effector for rearrangement, None when no obstacle blocks the task. The
+          data are balanced between cases with and without an obstacle. Training and evaluation scenarios are separated
+          along three axes. For objects, the fourth instance name of each type (for example, beaker_C) is reserved for
+          evaluation, and the test tube and tray types are not used in training. For spatial relations, 8 ordered grid
+          pairs of target and obstacle (G3–G8, G4–G9, G5–G10, G6–G11, and their reverses) are withheld. For task
+          combinations, 6 pairs of current and next operators (Add → Stir, Stir → Transfer, HeatChill → Move,
+          Transfer → HeatChill, CleanVessel → Add, Move → CleanVessel) are withheld when whole-workflow scenarios are
+          generated.
         </p>
       </div>
     </div>
@@ -760,10 +769,14 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
         <p>
           Over 2,300 test commands in seven evaluation sets, only 34 generated protocols differ from their reference.
           Argument names and units agree in every set, and exact match stays at 97.7–100.0% on the sets that differ from
-          the training distribution at one level and 93.3% on the set that differs at all five.
+          the training distribution at one level and 93.3% on the set that differs at all five. On 200 commands that join
+          several steps in one sentence, a rule-based parser built from the connectives of the training commands matches
+          only 7.5%, whereas the XDL Generator matches 97.0% (<em>p</em> = 1.2×10<sup>−52</sup>, exact McNemar).
           The XDL Validator rejects every one of the 625 protocols that violate one of its 25 conditions, rejects none of
-          the 300 that must pass or the 8,100 reference protocols, and blocks 30 of the 34 errors that the generator
-          actually produced.
+          the 300 that must pass or the 8,100 reference protocols, and rejects 30 of the 34 errors that the generator
+          actually produced. The other 4 satisfy every condition but select an operation the command did not ask for.
+          Their generation confidence (0.50–0.90) is below the confirmation threshold of 0.982, so all four are returned
+          to the user for confirmation before execution.
         </p>
 
         <div class="table-container" style="margin-top: 1.5rem;">
@@ -789,9 +802,11 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
               <tr><td>Unseen sentence form</td><td>300</td><td>98.3</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>98.3</td><td>98.3 [96.2, 99.3]</td></tr>
               <tr><td>Unseen wording</td><td>300</td><td>98.3</td><td>100.0</td><td>99.8</td><td>100.0</td><td>100.0</td><td>99.7</td><td>97.7 [95.3, 98.9]</td></tr>
               <tr><td>All five at once</td><td>300</td><td>95.3</td><td>100.0</td><td>99.9</td><td>99.3</td><td>100.0</td><td>97.7</td><td>93.3 [89.9, 95.6]</td></tr>
+              <tr><td>Steps in one sentence (XDL Generator)</td><td>200</td><td>97.0</td><td>100.0</td><td>99.7</td><td>100.0</td><td>100.0</td><td>97.0</td><td>97.0 [93.6, 98.6]</td></tr>
+              <tr><td>Steps in one sentence (rule-based parser)</td><td>200</td><td>7.5</td><td>100.0</td><td>92.4</td><td>78.4</td><td>100.0</td><td>8.0</td><td>7.5 [4.6, 12.0]</td></tr>
             </tbody>
           </table>
-          <p class="fig-caption table-caption">Field-level accuracy of the XDL Generator (%). The matched control follows the training distribution, the next five sets each differ from it at one separation level, and the last differs at all five.</p>
+          <p class="fig-caption table-caption">Field-level accuracy of the XDL Generator (%). The matched control follows the training distribution, the next five sets each differ from it at one separation level, and the seventh differs at all five. The last two rows compare the XDL Generator with a rule-based parser on 200 commands that join several steps in one sentence.</p>
         </div>
 
         <div class="table-container" style="margin-top: 1.5rem;">
@@ -800,20 +815,22 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
               <tr>
                 <th style="vertical-align: middle;">Protocol set</th>
                 <th style="vertical-align: middle;"><em>n</em></th>
-                <th style="vertical-align: middle;">Rejected (%) [95% CI]</th>
+                <th style="vertical-align: middle;">Decision</th>
+                <th style="vertical-align: middle;">Rate (%) [95% CI]</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Must be rejected, syntactic</td><td>250</td><td>100.0 [98.5, 100.0]</td></tr>
-              <tr><td>Must be rejected, object</td><td>150</td><td>100.0 [97.5, 100.0]</td></tr>
-              <tr><td>Must be rejected, feasibility</td><td>225</td><td>100.0 [98.3, 100.0]</td></tr>
-              <tr><td>Must pass, ordinary</td><td>200</td><td>0.0 [0.0, 1.9]</td></tr>
-              <tr><td>Must pass, near-miss</td><td>100</td><td>0.0 [0.0, 3.7]</td></tr>
-              <tr><td>Must pass, reference protocols</td><td>8,100</td><td>0.0 [0.0, 0.05]</td></tr>
-              <tr><td>Errors made by the generator</td><td>34</td><td>88.2 [73.4, 95.3]</td></tr>
+              <tr><td>Must be rejected, syntactic</td><td>250</td><td>Rejected</td><td>100.0 [98.5, 100.0]</td></tr>
+              <tr><td>Must be rejected, object</td><td>150</td><td>Rejected</td><td>100.0 [97.5, 100.0]</td></tr>
+              <tr><td>Must be rejected, feasibility</td><td>225</td><td>Rejected</td><td>100.0 [98.3, 100.0]</td></tr>
+              <tr><td>Must pass, ordinary</td><td>200</td><td>Rejected</td><td>0.0 [0.0, 1.9]</td></tr>
+              <tr><td>Must pass, near-miss</td><td>100</td><td>Rejected</td><td>0.0 [0.0, 3.7]</td></tr>
+              <tr><td>Must pass, reference protocols</td><td>8,100</td><td>Rejected</td><td>0.0 [0.0, 0.05]</td></tr>
+              <tr><td rowspan="2" style="vertical-align: middle;">Errors made by the generator</td><td rowspan="2" style="vertical-align: middle;">34</td><td>Rejected</td><td>88.2 [73.4, 95.3]</td></tr>
+              <tr><td>Confirmation</td><td>11.8 [4.7, 26.6]</td></tr>
             </tbody>
           </table>
-          <p class="fig-caption table-caption">Outcome of the XDL Validator on the 925 benchmark protocols, on the 8,100 reference protocols of the generator data, and on the errors the generator produced on its own.</p>
+          <p class="fig-caption table-caption">Outcome of the XDL Validator on the 925 benchmark protocols, on the 8,100 reference protocols of the generator data, and on the errors the generator produced on its own. For the errors made by the generator, the proportion that is rejected and the proportion that is returned to the user for confirmation are given separately, and together they cover all 34.</p>
         </div>
 
         <div class="table-container" style="margin-top: 1.5rem;">
@@ -838,10 +855,12 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
         <h3 class="title is-4">TAMP Planning Reliability</h3>
         <p>
           On the same 30 randomized configurations per task and a 60 s budget, cuTAMP returns a plan for every
-          configuration of the three tasks. The difference appears on Transfer, where the orientation constraint is most
-          restrictive: 100.0% against 73.3% for PDDLStream (<em>p</em> = 7.8×10<sup>−3</sup>, exact McNemar), and all of
-          the baseline's failures are timeouts. The solve times of cuTAMP gather by optimization round. On Transfer, 28 of
-          the 30 configurations were solved in the first round at 14.1–16.3 s and the other 2 after one restart.
+          configuration of the three tasks and solves 86 of the 90 in the first optimization round. The difference
+          appears on Transfer, where the orientation constraint is most restrictive: 100.0% against 60.0% for PDDLStream
+          (<em>p</em> = 4.9×10<sup>−4</sup>, exact McNemar), and all of the baseline's failures are timeouts. On Move
+          and Stir the baseline solves 30 and 29 of the 30 configurations. The solve times of cuTAMP gather by
+          optimization round. On Transfer, 28 of the 30 configurations were solved in the first round at 14.1–16.3 s and
+          the other 2 after one restart at 31.8 s and 33.7 s.
         </p>
 
         <div class="table-container" style="margin-top: 1.5rem;">
@@ -859,11 +878,11 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
               </tr>
             </thead>
             <tbody>
-              <tr><td rowspan="2" style="vertical-align: middle;">Transfer</td><td>PDDLStream</td><td>73.3 [55.6, 85.8]</td><td rowspan="2" style="vertical-align: middle;">7.8×10<sup>−3</sup></td><td>21.3</td><td>0.97 [0.60, 3.34]</td><td>26.7</td><td>0.0</td></tr>
+              <tr><td rowspan="2" style="vertical-align: middle;">Transfer</td><td>PDDLStream</td><td>60.0 [42.3, 75.4]</td><td rowspan="2" style="vertical-align: middle;">4.9×10<sup>−4</sup></td><td>26.1</td><td>1.39 [0.49, 4.77]</td><td>40.0</td><td>0.0</td></tr>
               <tr><td><strong>cuTAMP (Ours)</strong></td><td><strong>100.0 [88.6, 100.0]</strong></td><td><strong>15.9</strong></td><td>14.65 [14.17, 14.90]</td><td><strong>0.0</strong></td><td>0.0</td></tr>
-              <tr><td rowspan="2" style="vertical-align: middle;">Move</td><td>PDDLStream</td><td>100.0 [88.6, 100.0]</td><td rowspan="2" style="vertical-align: middle;">1</td><td>0.1</td><td>0.08 [0.06, 0.10]</td><td>0.0</td><td>0.0</td></tr>
+              <tr><td rowspan="2" style="vertical-align: middle;">Move</td><td>PDDLStream</td><td>100.0 [88.6, 100.0]</td><td rowspan="2" style="vertical-align: middle;">1</td><td>0.1</td><td>0.07 [0.06, 0.10]</td><td>0.0</td><td>0.0</td></tr>
               <tr><td><strong>cuTAMP (Ours)</strong></td><td>100.0 [88.6, 100.0]</td><td>8.9</td><td>8.89 [8.87, 8.92]</td><td>0.0</td><td>0.0</td></tr>
-              <tr><td rowspan="2" style="vertical-align: middle;">Stir</td><td>PDDLStream</td><td>100.0 [88.6, 100.0]</td><td rowspan="2" style="vertical-align: middle;">1</td><td>1.8</td><td>0.83 [0.51, 2.23]</td><td>0.0</td><td>0.0</td></tr>
+              <tr><td rowspan="2" style="vertical-align: middle;">Stir</td><td>PDDLStream</td><td>96.7 [83.3, 99.4]</td><td rowspan="2" style="vertical-align: middle;">1</td><td>5.4</td><td>1.23 [0.68, 3.30]</td><td>3.3</td><td>0.0</td></tr>
               <tr><td><strong>cuTAMP (Ours)</strong></td><td>100.0 [88.6, 100.0]</td><td>12.8</td><td>12.00 [11.84, 12.09]</td><td>0.0</td><td>0.0</td></tr>
             </tbody>
           </table>
@@ -896,12 +915,12 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
               <tr><td colspan="2"><em>Baseline (PDDLStream)</em></td></tr>
               <tr><td>Implementation</td><td>Public implementation (October 2023), FastDownward</td></tr>
               <tr><td>Compute</td><td>CPU, single thread</td></tr>
-              <tr><td>Collision checking</td><td>Object box shapes, zero margin</td></tr>
+              <tr><td>Collision checking</td><td>Same as the proposed planning module</td></tr>
               <tr><td>Search</td><td>Adaptive algorithm, unit costs, at most 10,000 iterations</td></tr>
               <tr><td>Streams</td><td>Grasp, placement pose (200 attempts), inverse kinematics (10 attempts), motion planning</td></tr>
             </tbody>
           </table>
-          <p class="fig-caption table-caption">Settings of the two planners. Both share the same initial configurations, object sizes, symbolic domain, goal conditions, upright bound θ<sub>max</sub> = 5°, and 60 s time budget, and an attempt that ends without a plan is restarted while budget remains.</p>
+          <p class="fig-caption table-caption">Settings of the two planners. Both share the same initial configurations, object sizes, collision model, symbolic domain, goal conditions, upright bound θ<sub>max</sub> = 5°, and 60 s time budget, and an attempt that ends without a plan is restarted while budget remains.</p>
         </div>
       </div>
     </div>
@@ -909,13 +928,18 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
     <!-- Tool Selection & Rearrangement -->
     <div class="columns is-centered" style="margin-top: 3rem;">
       <div class="column is-full">
-        <h3 class="title is-4">LLM-Based Tool Selection & Context-Aware Rearrangement</h3>
+        <h3 class="title is-4">Tool Selection & Context-Aware Rearrangement</h3>
         <p>
-          The Action Reasoner assigns the correct end-effector in all 1,600 unseen scenarios, including object types
-          absent from the fine-tuning data, and decides rearrangement necessity correctly under every condition. Over
-          the 400 situations in which the next procedure requires a particular station, context-aware rearrangement
-          reduces the mean number of manipulations by 37.5% against random rearrangement. On Transfer → Stir it reaches
-          96.67% sequence completion against 50.0% for random rearrangement and 0% without rearrangement.
+          Tool selection and rearrangement are evaluated separately. The Action Reasoner assigns the correct main
+          end-effector in all 1,600 unseen scenarios, including object types absent from the fine-tuning data, and the
+          correct auxiliary tool in 93.0% of the scenarios with unseen object types and 100.0% under every other
+          condition. With tool selection held constant, the rearrangement rule is compared with no rearrangement and with
+          random rearrangement to an unoccupied grid. On Transfer → Stir it reaches 96.67% sequence completion against
+          50.0% for random rearrangement and 0% without rearrangement. Over all 34 operator transitions, in the 400
+          situations in which the obstacle is the target of a next procedure that requires a particular station, such
+          as Stir or HeatChill, the mean number of manipulations falls from 2.078 under random rearrangement to 1.298, a
+          reduction of 37.5%, and every situation is completed with the minimum number of manipulations. In the other
+          960 situations the two strategies perform at a similar level.
         </p>
 
         <div class="card-image" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
@@ -963,21 +987,18 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
               <tr>
                 <th style="vertical-align: middle;">Evaluation set</th>
                 <th style="vertical-align: middle;"><em>n</em></th>
-                <th style="vertical-align: middle;">Rearrange needed</th>
-                <th style="vertical-align: middle;">Auxiliary tool</th>
-                <th style="vertical-align: middle;"><em>n</em><sub>d</sub></th>
-                <th style="vertical-align: middle;">Target grid [95% CI]</th>
+                <th style="vertical-align: middle;">Auxiliary tool (%)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Matched control</td><td>400</td><td>100.0</td><td>100.0</td><td>151</td><td>88.7 [82.7, 92.8]</td></tr>
-              <tr><td>Unseen instance name</td><td>300</td><td>100.0</td><td>100.0</td><td>164</td><td>95.1 [90.7, 97.5]</td></tr>
-              <tr><td>Unseen object type</td><td>300</td><td>100.0</td><td>93.0</td><td>180</td><td>92.8 [88.0, 95.7]</td></tr>
-              <tr><td>Unseen spatial relation</td><td>300</td><td>100.0</td><td>100.0</td><td>106</td><td>84.9 [76.9, 90.5]</td></tr>
-              <tr><td>Unseen task combination</td><td>300</td><td>100.0</td><td>100.0</td><td>143</td><td>94.4 [89.3, 97.1]</td></tr>
+              <tr><td>Matched control</td><td>400</td><td>100.0</td></tr>
+              <tr><td>Unseen instance name</td><td>300</td><td>100.0</td></tr>
+              <tr><td>Unseen object type</td><td>300</td><td>93.0</td></tr>
+              <tr><td>Unseen spatial relation</td><td>300</td><td>100.0</td></tr>
+              <tr><td>Unseen task combination</td><td>300</td><td>100.0</td></tr>
             </tbody>
           </table>
-          <p class="fig-caption table-caption">Rearrangement decision accuracy of the Action Reasoner per evaluation set (%). Each set differs from the training distribution along one axis. The target grid is scored on the <em>n</em><sub>d</sub> scenarios that require a rearrangement.</p>
+          <p class="fig-caption table-caption">Auxiliary tool accuracy of the Action Reasoner per evaluation set. Each set differs from the training distribution along one axis. Scored on all <em>n</em> scenarios of each set, where the correct auxiliary tool is None when no rearrangement is needed.</p>
         </div>
 
         <div class="table-container" style="margin-top: 1.5rem;">
@@ -998,13 +1019,14 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
               <tr><td>Sequence completion</td><td>13.33</td><td>40.0</td><td><strong>83.33</strong></td></tr>
             </tbody>
           </table>
-          <p class="fig-caption table-caption">TAMP success and sequence completion rates (%) by rearrangement strategy, over 30 randomized trials per sequence and condition.</p>
+          <p class="fig-caption table-caption">TAMP success and sequence completion rates (%) by rearrangement strategy, over 30 randomized trials per sequence and condition. In both sequences the obstacle blocking the source beaker of Transfer is not used by the next procedure, so the rearrangement rule moves it to the workspace edge.</p>
         </div>
 
         <div class="card-image" style="margin-top: 1.5rem;">
           <img src="static/images/paper/figure8.png" alt="Execution flow of the TAMP pipeline for a Transfer procedure">
           <p class="fig-caption" style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #4a4a4a;">
-            Execution flow of the TAMP pipeline for a Transfer procedure. When rearrangement is required, an auxiliary
+            Execution flow of the TAMP pipeline for a Transfer procedure. The Action Reasoner selects the tools and the
+            rearrangement rule determines whether rearrangement is necessary. When rearrangement is required, an auxiliary
             rearrangement sequence (upper path) is inserted before the main experimental procedure (lower path), which
             includes sensor-feedback-based skills such as adaptive pouring.
           </p>
@@ -1065,8 +1087,11 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
           Each long-horizon workflow starts from a single natural-language command and is evaluated from the same 30
           initial configurations in the ground-truth state and in the perception state. The End-to-End success rate is
           97.8% (88/90) in the ground-truth state and 98.9% (89/90) in the perception state, and the difference is not
-          significant in any workflow (McNemar <em>p</em> = 1.0). Every trial that passed perception succeeded in
-          planning and execution, and no trial failed from pose estimation error.
+          significant in any workflow (McNemar <em>p</em> = 1.0). The two ground-truth failures occurred in the same
+          initial configuration, where the beaker set down after Transfer tipped over. The one perception failure
+          occurred where part of a marker board was occluded by another board, and the wrist camera went through all
+          11 viewpoints without finding the beaker, so execution stopped and the object was reported, as designed.
+          Every trial that passed perception succeeded in planning and execution.
         </p>
 
         <div class="table-container" style="margin-top: 1.5rem;">
@@ -1138,15 +1163,18 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
       <div class="column is-full">
         <h3 class="title is-4">Validation on the Physical FR5</h3>
         <p>
-          The execution layer and the Perception Module are validated on the physical FR5 with the 2-finger gripper,
-          the two fixed cameras and the wrist camera, and an electronic scale (0.01 g, 5 Hz) under the receiving beaker.
-          Three reagents represent a low-viscosity liquid, a high-viscosity liquid, and a granular reagent: water, an
-          oligosaccharide syrup of about 3,000 cP at 26 °C, and powdered sugar.
+          The execution layer, the workflow that includes tool changing and obstacle rearrangement, and the Perception
+          Module are validated on the physical FR5. The setup consists of the robot, the two fixed cameras, the wrist
+          camera, and an electronic scale (0.01 g, 5 Hz) on which the receiving beaker stands. The end-effectors are the
+          2-finger gripper and a stirring rod, exchanged by the tool changer, and the flow rate is estimated from the
+          scale readings of the most recent 0.6 s. Three reagents represent a low-viscosity liquid, a high-viscosity
+          liquid, and a granular reagent: water, an oligosaccharide syrup of about 3,000 cP at 26 °C, and powdered sugar.
         </p>
 
         <h4 class="title is-5" style="margin-top: 2rem;">Pouring Accuracy</h4>
         <p>
-          The source beaker held in the gripper is tilted from a fixed start pose, and each reagent is poured 10 times at
+          Pouring accuracy is measured from a fixed start pose without picking and carrying. The source beaker held in
+          the gripper is tilted from that pose, and each reagent is poured 10 times at
           10, 30, and 50 g. Water and the syrup reached within ±1.0 g of the target in all 60 pours, with a mean absolute
           error of 0.19–0.34 g. The syrup is about 3,000 times more viscous than water yet reached the same accuracy,
           because the pouring skill estimates the flow rate directly from the scale readings. A syrup pour took 52–86 s against 40–66 s for water.
@@ -1179,7 +1207,7 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
               <tr><td>50</td><td>60 [31, 83]</td><td>40 [17, 69]</td><td>+0.65 ± 0.62</td><td>0.73</td><td>45–82</td></tr>
             </tbody>
           </table>
-          <p class="fig-caption table-caption">Pouring accuracy on the physical FR5, 10 pours per reagent and target mass. The error is the difference between the scale reading 3 s after the pour ends and the target mass. Brackets give Wilson 95% confidence intervals.</p>
+          <p class="fig-caption table-caption">Pouring accuracy on the physical FR5 from a fixed start pose, 10 pours per reagent and target mass. The error is the difference between the scale reading 3 s after the pour ends and the target mass. Brackets give Wilson 95% confidence intervals.</p>
         </div>
 
         <div class="pour-grid-block">
@@ -1194,9 +1222,59 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
           </p>
         </div>
 
-        <h4 class="title is-5" style="margin-top: 2.5rem;">Physical Execution of the Transfer Procedure</h4>
+        <h4 class="title is-5" style="margin-top: 2.5rem;">Repeated Execution of the Workflow</h4>
         <p>
-          In each run the planning module plans the trajectory from the positions of the two beakers measured by the
+          The workflow is designed so that XDL conversion and validation, obstacle rearrangement, pouring, tool changing,
+          and stirring are carried out in turn within a single run. Beakers A and C contain reagent, and the empty beaker
+          B stands on the scale. The command asks for a target mass of the reagent in A to be metered into B, for this to
+          be poured into C, and for C then to be stirred. Because stirring with a rod pushes the beaker sideways, stirring
+          is performed only on an anti-slip pad at G2, which is therefore the zone Stir requires in the rearrangement
+          rule. In the initial layout C occupies a grid needed to grasp A from the side, so it must be moved before the
+          first pour and must be at G2 for stirring, and the tool must be changed from the 2-finger gripper to the rod
+          before stirring.
+        </p>
+        <p style="margin-top: 1rem;">
+          The roles and placement of the three beakers, the wording of the command, and the target mass were changed from
+          run to run. The target mass was 30, 40, or 50 g in 5 runs each, and water was used as the reagent. In all 15
+          runs the XDL Generator converted the command into Transfer(A→B), Transfer(B→C), and Stir(C), and the XDL
+          Validator accepted them without a confirmation request. Before the first Transfer, the rearrangement rule moved
+          C, which blocks A, directly to G2, because C is the target of the subsequent Stir, so the plan contains no
+          motion that moves C again before stirring.
+        </p>
+        <p style="margin-top: 1rem;">
+          A run counts as a success when every stage up to stirring is carried out without physical human intervention,
+          the pouring skill stops on reaching the target mass while pouring from A into B, and no beaker is dropped and no
+          reagent is spilled. <strong>All 15 runs succeeded</strong> (100.0%, Wilson 95% confidence interval
+          [79.6, 100.0]). In every run the rearrangement, grasping, and pour alignment followed trajectories planned from
+          the positions estimated by the Perception Module, and the pouring skill took over from the planned pouring
+          pose. In the pours from A into B, which followed grasping and carrying, the error of the scale reading had a
+          mean absolute value of 0.38 g and a maximum of 0.79 g.
+        </p>
+
+        <div class="card-image" style="margin-top: 1.5rem;">
+          <img src="static/images/paper/figure10.jpg" alt="Keyframes of the workflow on the physical FR5">
+          <p class="fig-caption" style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #4a4a4a;">
+            Keyframes of the workflow performed on the physical FR5. (a) C, which blocks A, is moved to G2, where the
+            anti-slip pad is laid. (b) A is grasped from the side and poured into B on the scale. (c) B is grasped and
+            poured into C at G2. (d) The tool is changed to the stirring rod. (e) C is stirred.
+          </p>
+        </div>
+
+        <video controls muted autoplay loop playsinline preload="metadata"
+               poster="static/videos/real/workflow_x2.jpg"
+               style="width: 100%; border-radius: 8px; margin-top: 1.5rem; background: #1e1e21;">
+          <source src="static/videos/real/workflow_x2.mp4" type="video/mp4">
+        </video>
+        <p class="fig-caption" style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #4a4a4a;">
+          One run of the workflow on the physical FR5 (2× speed). The XDL step being executed is shown at the upper left.
+          Intervals in which the robot stands still are cut.
+        </p>
+        <p class="workflow-note">Note: In this run, one cable of the AG-95 gripper was detached by hand.</p>
+
+        <h4 class="title is-5" style="margin-top: 2.5rem;">Transfer Procedure Executed on Its Own</h4>
+        <p>
+          Before the workflow experiment, the Transfer procedure was also executed on its own. In each run the planning
+          module plans the trajectory from the positions of the two beakers measured by the
           Perception Module, and the robot picks up the source beaker, carries it upright, pours the target mass with the
           pouring skill, and returns the beaker to its place. One run was made for each of the nine combinations of the
           three reagents and 10, 30, and 50 g, with the source beaker moved between runs by up to 65 mm, and all nine runs
@@ -1215,7 +1293,7 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
         </div>
 
         <div class="card-image" style="margin-top: 1.5rem;">
-          <img src="static/images/paper/figure10.jpg" alt="Keyframes of the physical Transfer procedure">
+          <img src="static/images/transfer_keyframes.jpg" alt="Keyframes of the physical Transfer procedure">
           <p class="fig-caption" style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #4a4a4a;">
             Keyframes of the Transfer procedure on the physical FR5. The robot picks up the source beaker, carries it
             upright, pours into the beaker on the scale, and returns it to its place.
@@ -1241,10 +1319,12 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
 
         <h4 class="title is-5" style="margin-top: 2.5rem;">Marker Search with the Wrist Camera</h4>
         <p>
-          In the 30 g water run, the tag of the receiving beaker appeared small in the fixed-camera images and fell short
-          of the measurement quality criterion, so the arm carried the wrist camera through 36 predefined viewpoints. At
-          the 21st viewpoint the wrist camera read the tag and updated the position of the beaker, and the Transfer was
-          executed with the trajectory planned from that position. The search opens the water video above.
+          In the 30 g water run of the Transfer procedure executed on its own, the tag of the receiving beaker appeared
+          small in the fixed-camera images and fell short of the measurement quality criterion, so the arm carried the
+          wrist camera through 36 predefined viewpoints above the workspace, pausing about 1.5 s at each. At the 21st
+          viewpoint the wrist camera read the tag larger and sharper than the fixed cameras and updated the position of
+          the beaker, and the Transfer was executed with the trajectory planned from that position. The search opens
+          the water video above.
         </p>
 
         <div class="card-image" style="margin-top: 1.5rem;">
@@ -1260,25 +1340,6 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
             updated.
           </p>
         </div>
-
-        <h4 class="title is-5" style="margin-top: 2.5rem;">Physical Execution of the Workflow</h4>
-        <p>
-          A single command asks the robot to transfer the reagent from beaker A to beaker B, transfer it from B to C, and
-          stir C. The XDL Generator converts the command into Transfer(A→B), Transfer(B→C), and Stir(C). Before the first
-          Transfer, the rearrangement rule moves C, which blocks A, directly to the place where it will be stirred,
-          because C is the target of the subsequent Stir. The robot then grasps A from the side and pours into B on the
-          scale, grasps B and pours into C, changes the tool to the stirring rod, and stirs C.
-        </p>
-        <video controls muted autoplay loop playsinline preload="metadata"
-               poster="static/videos/real/workflow_x2.jpg"
-               style="width: 100%; border-radius: 8px; margin-top: 1.5rem; background: #1e1e21;">
-          <source src="static/videos/real/workflow_x2.mp4" type="video/mp4">
-        </video>
-        <p class="fig-caption" style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #4a4a4a;">
-          One run of the workflow on the physical FR5 (2× speed). The XDL step being executed is shown at the upper left.
-          Intervals in which the robot stands still are cut.
-        </p>
-        <p class="workflow-note">Note: In this run, one cable of the AG-95 gripper was detached by hand.</p>
       </div>
     </div>
 
