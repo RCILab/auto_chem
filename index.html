@@ -1260,6 +1260,25 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
             updated.
           </p>
         </div>
+
+        <h4 class="title is-5" style="margin-top: 2.5rem;">Physical Execution of the Workflow</h4>
+        <p>
+          A single command asks the robot to transfer the reagent from beaker A to beaker B, transfer it from B to C, and
+          stir C. The XDL Generator converts the command into Transfer(A→B), Transfer(B→C), and Stir(C). Before the first
+          Transfer, the rearrangement rule moves C, which blocks A, directly to the place where it will be stirred,
+          because C is the target of the subsequent Stir. The robot then grasps A from the side and pours into B on the
+          scale, grasps B and pours into C, changes the tool to the stirring rod, and stirs C.
+        </p>
+        <video controls muted autoplay loop playsinline preload="metadata"
+               poster="static/videos/real/workflow_x2.jpg"
+               style="width: 100%; border-radius: 8px; margin-top: 1.5rem; background: #1e1e21;">
+          <source src="static/videos/real/workflow_x2.mp4" type="video/mp4">
+        </video>
+        <p class="fig-caption" style="margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #4a4a4a;">
+          One run of the workflow on the physical FR5 (2× speed). The XDL step being executed is shown at the upper left.
+          Intervals in which the robot stands still are cut.
+        </p>
+        <p class="workflow-note">Note: In this run, one cable of the AG-95 gripper was detached by hand.</p>
       </div>
     </div>
 
@@ -1270,6 +1289,7 @@ Pour 25 mL from flask_B into beaker_A. Rinse and clean beaker_A.</code></pre>
 <style>
   .paper-figure-row { display: flex; gap: 6px; align-items: flex-start; }
   .paper-figure-row img { flex: 1; min-width: 0; width: 100%; }
+  .workflow-note { margin-top: 0.25rem; font-size: 0.8rem; line-height: 1.5; color: #7a7a7a; text-align: center; }
   .table-caption { margin-top: 0.5rem; font-size: 0.85rem; line-height: 1.5; color: #4a4a4a; text-align: left; }
   .settings-table td:first-child { white-space: nowrap; font-weight: 500; }
   .pour-grid-block { margin-top: 1.5rem; }
